@@ -1,0 +1,108 @@
+CodeSage AI - Project Briefing
+
+CodeSage AI is a small full-stack AI coding assistant built with Python, Flask, JavaScript, HTML, and CSS. It provides a browser-based interface for code-oriented tasks such as explanation, debugging, review, test generation, refactoring, translation, and complexity analysis.
+
+Project Purpose
+
+The project demonstrates how to wrap LLM-powered developer assistance inside a structured web application. Instead of sending a raw prompt directly to a model, it builds extra context from the surrounding codebase, adds lightweight structural analysis, and returns a structured response for UI rendering.
+
+Core Architecture
+
+1. Entry and App Setup
+- app.py starts the Flask server for local development.
+- codesage_ai/__init__.py creates the Flask app, loads environment variables, and registers routes.
+
+2. API Layer
+- codesage_ai/routes.py exposes:
+  - GET / for the web interface
+  - GET /api/health for health and model status
+  - POST /api/analyze for task-based code analysis requests
+
+3. Assistant Orchestration
+- codesage_ai/services/assistant.py is the main coordinator.
+- It validates inputs, checks caching, gathers project context, runs AST analysis, builds a task-specific prompt, batches large prompts, calls the LLM service, and returns a structured JSON payload.
+
+4. Context and Analysis Services
+- context_engine.py scans the project for relevant files and includes excerpts using a sliding-window style approach.
+- ast_analysis.py performs Python-focused AST analysis to extract imports, functions, classes, syntax problems, and a few heuristic issues.
+- prompt_engine.py builds instructions and response contracts for different tasks.
+- batching.py splits long prompts into chunks.
+- cache.py stores recent results with TTL-based in-memory caching.
+
+5. Model Integration
+- llm_service.py detects the provider from the configured API key.
+- OpenAI-style keys are routed through the OpenAI client.
+- Gemini-style keys are routed through Google's generative AI client.
+- If no supported key is configured, the app returns a fallback response instead of making a live model call.
+
+Frontend
+
+The frontend is a simple web interface made from:
+- codesage_ai/templates/index.html
+- codesage_ai/static/js/app.js
+- codesage_ai/static/css/styles.css
+
+It sends asynchronous requests to the backend and renders structured responses from the analysis endpoint.
+
+Supported Tasks
+
+The assistant currently supports these task types:
+- generate
+- debug
+- refactor
+- explain
+- fix
+- suggest
+- document
+- review
+- tests
+- translate
+- complexity
+
+Configuration
+
+Main configuration lives in codesage_ai/config.py. Key settings include:
+- OPENAI_API_KEY
+- OPENAI_MODEL
+- MAX_CONTEXT_FILES
+- MAX_CONTEXT_CHARS
+- CACHE_TTL_SECONDS
+- CACHE_MAX_ENTRIES
+- SUPPORTED_EXTENSIONS
+
+The default model is set to gpt-5.2, and environment variables are loaded from .env.
+
+Testing
+
+Basic test coverage exists in tests/test_assistant.py. The tests mainly verify:
+- health endpoint availability
+- validation behavior for missing input
+- validation behavior for translation requests without target_language
+- structured response behavior for explain and review tasks
+
+Deployment
+
+The project supports local execution and containerized deployment:
+- python app.py for local development
+- docker compose up --build for Docker-based startup
+- deploy/ec2/DEPLOY.md for EC2 deployment guidance
+
+Strengths
+
+- Clean modular separation between routing, orchestration, prompting, context gathering, and model access
+- Good showcase project for LLM application architecture
+- Structured JSON responses suitable for frontend consumption
+- Supports both OpenAI and Gemini-style configuration patterns
+- Includes Docker and EC2 deployment materials
+
+Current Constraints
+
+- AST analysis is only meaningfully implemented for Python
+- Context gathering is heuristic rather than true dependency-aware code intelligence
+- Prompt batching is simple string chunking, not semantic segmentation
+- Test coverage is basic and focused on API behavior rather than deep service validation
+- Without a valid API key, the app cannot perform real model reasoning
+
+Best Short Summary
+
+CodeSage AI is a Flask-based AI code assistant that combines project context gathering, Python AST analysis, prompt orchestration, caching, and LLM integration behind a lightweight web UI for common software engineering tasks.

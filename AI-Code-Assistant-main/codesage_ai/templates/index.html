@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeSage AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="mesh mesh-a"></div>
+    <div class="mesh mesh-b"></div>
+    <div class="mesh mesh-c"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy panel neon-panel">
+                <p class="eyebrow">Context-Aware Developer Reasoning</p>
+                <h1>CodeSage AI</h1>
+                <p class="hero-text">
+                    Bright, fast, multi-file code intelligence for generation, refactoring,
+                    debugging, reviewing, documenting, translating, and stress-testing ideas
+                    across real project structure.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="hero-button primary" href="#workspace">Open Workspace</a>
+                    <button type="button" class="hero-button ghost" id="random-demo-btn">Try a Demo Prompt</button>
+                </div>
+
+                <div class="hero-pills">
+                    <span>AST-backed issue detection</span>
+                    <span>Sliding context windows</span>
+                    <span>Live telemetry</span>
+                    <span>Cross-file reasoning</span>
+                </div>
+
+                <div class="hero-mini-grid">
+                    <article class="mini-card cyan">
+                        <span>11 workflows</span>
+                        <strong>One workspace</strong>
+                    </article>
+                    <article class="mini-card coral">
+                        <span>Interactive UI</span>
+                        <strong>Async runs + presets</strong>
+                    </article>
+                    <article class="mini-card gold">
+                        <span>Deployable</span>
+                        <strong>Docker and EC2 ready</strong>
+                    </article>
+                </div>
+            </div>
+
+            <aside class="hero-visual panel dark-panel">
+                <div class="orbital-card">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit orbit-three"></div>
+                    <div class="core-node">AI</div>
+                    <div class="floating-tag tag-one">Refactor</div>
+                    <div class="floating-tag tag-two">Debug</div>
+                    <div class="floating-tag tag-three">Translate</div>
+                    <div class="floating-tag tag-four">Review</div>
+                </div>
+
+                <div class="signal-list">
+                    <div class="signal-card">
+                        <span>Debug Chain</span>
+                        <strong>Detect → reason → patch → explain</strong>
+                    </div>
+                    <div class="signal-card">
+                        <span>Prompt Design</span>
+                        <strong>Task-specific orchestration</strong>
+                    </div>
+                    <div class="signal-card">
+                        <span>Performance</span>
+                        <strong>Caching, batching, token-aware context</strong>
+                    </div>
+                </div>
+            </aside>
+        </header>
+
+        <section class="spotlight-band">
+            <article class="spotlight-card">
+                <span class="spotlight-label">Workflow Depth</span>
+                <strong>From single function cleanup to codebase-level reasoning</strong>
+            </article>
+            <article class="spotlight-card">
+                <span class="spotlight-label">Live Inputs</span>
+                <strong>Swap modes instantly with guided prompts and examples</strong>
+            </article>
+            <article class="spotlight-card">
+                <span class="spotlight-label">Built to Show Work</span>
+                <strong>Answer, AST, context, and telemetry remain visible together</strong>
+            </article>
+        </section>
+
+        <section class="demo-ribbon panel">
+            <div class="demo-ribbon-copy">
+                <p class="section-kicker">Quick Scenarios</p>
+                <h2>Click a sample and watch the workspace adapt</h2>
+            </div>
+            <div class="demo-grid">
+                <button type="button" class="demo-card" data-demo="bugfix">
+                    <span>Bug Hunt</span>
+                    <strong>Find a runtime edge case and fix it</strong>
+                </button>
+                <button type="button" class="demo-card" data-demo="review">
+                    <span>Review</span>
+                    <strong>Turn code into a prioritized review</strong>
+                </button>
+                <button type="button" class="demo-card" data-demo="translate">
+                    <span>Translate</span>
+                    <strong>Convert Python logic to JavaScript</strong>
+                </button>
+                <button type="button" class="demo-card" data-demo="tests">
+                    <span>Tests</span>
+                    <strong>Generate targeted unit coverage</strong>
+                </button>
+            </div>
+        </section>
+
+        <main class="workspace" id="workspace">
+            <section class="panel form-panel neon-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-kicker">Assistant Workspace</p>
+                        <h2>Build the request you want</h2>
+                    </div>
+                    <p>Switch between workflows, load a sample, paste code, and run a colorful full-context analysis loop.</p>
+                </div>
+
+                <div class="feature-strip" id="feature-strip">
+                    <button type="button" class="feature-chip active" data-task="generate">Create Code</button>
+                    <button type="button" class="feature-chip" data-task="refactor">Refactor</button>
+                    <button type="button" class="feature-chip" data-task="explain">Explain</button>
+                    <button type="button" class="feature-chip" data-task="fix">Fix Code</button>
+                    <button type="button" class="feature-chip" data-task="debug">Debug</button>
+                    <button type="button" class="feature-chip" data-task="suggest">Suggest More</button>
+                    <button type="button" class="feature-chip" data-task="document">Generate Docs</button>
+                    <button type="button" class="feature-chip" data-task="review">Code Review</button>
+                    <button type="button" class="feature-chip" data-task="tests">Generate Tests</button>
+                    <button type="button" class="feature-chip" data-task="translate">Translate</button>
+                    <button type="button" class="feature-chip" data-task="complexity">Complexity</button>
+                </div>
+
+                <form id="analysis-form">
+                    <div class="field-row">
+                        <label>
+                            Task
+                            <select id="task" name="task">
+                                <option value="generate" selected>Generate</option>
+                                <option value="debug">Debug</option>
+                                <option value="refactor">Refactor</option>
+                                <option value="explain">Explain</option>
+                                <option value="fix">Fix Code</option>
+                                <option value="suggest">Suggest More</option>
+                                <option value="document">Generate Documentation</option>
+                                <option value="review">Code Review</option>
+                                <option value="tests">Generate Tests</option>
+                                <option value="translate">Translate Code</option>
+                                <option value="complexity">Analyze Complexity</option>
+                            </select>
+                        </label>
+                        <label>
+                            Language
+                            <input id="language" name="language" type="text" value="python" placeholder="python">
+                        </label>
+                        <label>
+                            File Path
+                            <input id="path" name="path" type="text" placeholder="src/app.py">
+                        </label>
+                    </div>
+
+                    <div class="field-row secondary-row">
+                        <label id="target-language-field" class="hidden">
+                            Target Language
+                            <input id="target-language" name="target_language" type="text" placeholder="javascript">
+                        </label>
+                        <div class="hint-panel" id="task-hint">
+                            Choose a feature to load a task-specific prompt pattern.
+                        </div>
+                    </div>
+
+                    <label>
+                        Prompt
+                        <textarea id="prompt" name="prompt" rows="5" placeholder="Describe what you want CodeSage AI to do."></textarea>
+                    </label>
+
+                    <label>
+                        Code
+                        <textarea id="code" name="code" rows="15" placeholder="Paste code here for AST analysis, debugging, refactoring, review, or translation."></textarea>
+                    </label>
+
+                    <div class="actions">
+                        <button type="submit" id="submit-btn">Run Analysis</button>
+                        <span id="status-pill" class="status-pill idle">Idle</span>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel response-panel dark-panel">
+                <div class="panel-heading light">
+                    <div>
+                        <p class="section-kicker">Output Console</p>
+                        <h2>See the model think</h2>
+                    </div>
+                    <p>Primary result, structure, context, and telemetry stay live in one luminous dashboard.</p>
+                </div>
+
+                <div class="response-grid">
+                    <article class="response-card spotlight">
+                        <div class="response-card-header">
+                            <span class="response-badge accent">Primary</span>
+                            <h3>Model Output</h3>
+                        </div>
+                        <pre id="answer">Waiting for analysis...</pre>
+                    </article>
+                    <article class="response-card cyan-card">
+                        <div class="response-card-header">
+                            <span class="response-badge">Structure</span>
+                            <h3>AST Analysis</h3>
+                        </div>
+                        <pre id="ast-output">No AST analysis yet.</pre>
+                    </article>
+                    <article class="response-card coral-card">
+                        <div class="response-card-header">
+                            <span class="response-badge">Context</span>
+                            <h3>Context Window</h3>
+                        </div>
+                        <pre id="context-output">No context extracted yet.</pre>
+                    </article>
+                    <article class="response-card gold-card compact">
+                        <div class="response-card-header">
+                            <span class="response-badge">Telemetry</span>
+                            <h3>Run Metadata</h3>
+                        </div>
+                        <pre id="meta-output">No requests sent yet.</pre>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
